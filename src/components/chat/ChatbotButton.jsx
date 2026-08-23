@@ -8,13 +8,7 @@ export default function ChatbotButton() {
         <span className="pointer-events-none absolute right-full mr-3 top-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-[#1A2421] text-white text-xs font-semibold px-3 py-1.5 opacity-0 group-hover:opacity-100 transition">
           Plan Your Trip
         </span>
-        
-          href="/trip-planner.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Plan Your Trip"
-          className="relative flex items-center gap-2 h-14 px-5 rounded-full bg-forest hover:bg-forest-dark text-white shadow-lg transition-transform hover:scale-105"
-        >
+        <a href="/trip-planner.html" target="_blank" rel="noopener noreferrer" aria-label="Plan Your Trip" className="relative flex items-center gap-2 h-14 px-5 rounded-full bg-forest hover:bg-forest-dark text-white shadow-lg transition-transform hover:scale-105">
           <Compass className="w-6 h-6" />
           <span className="font-heading font-bold text-sm hidden sm:inline">Plan Your Trip</span>
         </a>
