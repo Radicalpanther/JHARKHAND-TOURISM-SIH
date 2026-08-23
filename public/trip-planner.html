@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johar Jharkhand — AI Trip Architect</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#D95D39;
+    --accent-2:#C9A227;
+    --bg:#121212;
+    --card:#1E1E1E;
+    --text:#FFFFFF;
+    --text-soft:#E0E0E0;
+    --text-dim:#8C8C8C;
+    --line:#2E2E2E;
+    --radius:4px;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text-soft); font-family:'Inter',system-ui,sans-serif; line-height:1.5; }
+  h1,h2,h3,.display{ font-family:'Space Grotesk',sans-serif; color:var(--text); letter-spacing:-0.01em; }
+  .mono{ font-family:'JetBrains Mono',monospace; }
+
+  .motif{
+    height:10px; width:100%;
+    background-image: linear-gradient(135deg, var(--accent) 25%, transparent 25%),
+                       linear-gradient(225deg, var(--accent-2) 25%, transparent 25%);
+    background-size: 20px 10px;
+    opacity:.85;
+  }
+
+  header{ padding:28px 24px 20px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  header .brand{ display:flex; align-items:baseline; gap:10px; }
+  header .brand span.tag{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:.08em; text-transform:uppercase; border:1px solid var(--line); padding:3px 7px; border-radius:var(--radius); }
+  header h1{ font-size:22px; margin:0; font-weight:700; }
+  header p{ margin:0; color:var(--text-dim); font-size:13px; max-width:420px; }
+
+  main{ display:grid; grid-template-columns: 380px 1fr; min-height:calc(100vh - 90px); }
+  @media (max-width: 920px){ main{ grid-template-columns: 1fr; } }
+
+  #panel{ border-right:1px solid var(--line); padding:24px; position:sticky; top:0; align-self:start; max-height:100vh; overflow-y:auto; }
+  @media (max-width: 920px){ #panel{ position:static; max-height:none; border-right:none; border-bottom:1px solid var(--line); } }
+  #panel h2{ font-size:15px; text-transform:uppercase; letter-spacing:.06em; margin:0 0 18px; color:var(--text-dim); font-weight:600; }
+
+  .field{ margin-bottom:16px; }
+  .field label{ display:block; font-size:12.5px; color:var(--text-soft); margin-bottom:6px; font-weight:500; }
+  .field select, .field input{ width:100%; background:var(--card); border:1px solid var(--line); color:var(--text); padding:10px 11px; border-radius:var(--radius); font-family:'Inter',sans-serif; font-size:13.5px; appearance:none; }
+  .field select{ background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6'><path d='M0 0L5 6L10 0Z' fill='%23E0E0E0'/></svg>"); background-repeat:no-repeat; background-position:right 12px center; padding-right:30px; }
+  .field select:focus, .field input:focus{ outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  .field-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+  /* Interests — smooth pill multi-select */
+  .interest-pills{ display:flex; flex-wrap:wrap; gap:8px; }
+  .interest-pill{
+    position:relative;
+    display:inline-flex; align-items:center; gap:6px;
+    background:var(--card); border:1px solid var(--line); color:var(--text-soft);
+    padding:8px 13px; border-radius:999px; font-family:'Inter',sans-serif; font-size:12.5px; font-weight:500;
+    cursor:pointer; user-select:none;
+    transition:background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease, box-shadow .18s ease;
+  }
+  .interest-pill:hover{ border-color:var(--accent-2); color:var(--text); transform:translateY(-1px); }
+  .interest-pill .dot{ width:6px; height:6px; border-radius:50%; background:var(--text-dim); transition:background .18s ease, transform .18s ease; flex-shrink:0; }
+  .interest-pill.active{ background:linear-gradient(135deg, var(--accent), #b34a2c); border-color:var(--accent); color:#fff; box-shadow:0 3px 10px -3px rgba(217,93,57,.55); }
+  .interest-pill.active .dot{ background:#fff; transform:scale(1.2); }
+  .interest-pill:active{ transform:translateY(0) scale(.97); }
+  .interest-hint{ font-size:11px; color:var(--text-dim); margin-top:7px; }
+
+  #generateBtn{ width:100%; margin-top:8px; background:var(--accent); color:#fff; border:none; padding:13px 16px; border-radius:var(--radius); font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14.5px; cursor:pointer; }
+  #generateBtn:hover{ background:#c2492a; }
+  #generateBtn:disabled{ background:#5a3327; cursor:wait; }
+
+  #results{ padding:0; display:flex; flex-direction:column; min-width:0; }
+  #map{ height:400px; width:100%; background:#1a1a1a; }
+  .leaflet-popup-content-wrapper{ background:var(--card); color:var(--text-soft); border-radius:var(--radius); }
+  .leaflet-popup-tip{ background:var(--card); }
+  .leaflet-popup-content b{ color:var(--text); font-family:'Space Grotesk',sans-serif; }
+
+  #summaryBar{ padding:18px 24px; border-bottom:1px solid var(--line); display:none; }
+  #summaryBar.show{ display:block; }
+  #summaryBar h2{ margin:0 0 4px; font-size:19px; }
+  #summaryBar .meta{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent-2); text-transform:uppercase; letter-spacing:.05em; margin-bottom:8px; }
+  #summaryBar p{ margin:0; font-size:13.5px; max-width:70ch; }
+
+  #timeline{ padding:20px 24px 60px; }
+  .day-head{ display:flex; align-items:center; gap:12px; margin:26px 0 14px; }
+  .day-num{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; color:var(--bg); background:var(--accent-2); width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .day-head h3{ font-size:16.5px; margin:0; }
+
+  .activity{ background:var(--card); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:var(--radius); padding:14px 16px; margin-bottom:10px; }
+  .activity .row1{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .activity .loc{ font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--text); font-size:14.5px; }
+  .activity .time{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--text-dim); white-space:nowrap; }
+  .activity .cat{ display:inline-block; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-2); border:1px solid var(--line); border-radius:var(--radius); padding:2px 6px; margin-bottom:8px; font-family:'JetBrains Mono',monospace; }
+  .activity .desc{ font-size:13.5px; margin-bottom:8px; }
+  .activity .sub{ font-size:12.5px; color:var(--text-dim); margin-top:4px; }
+  .activity .sub b{ color:var(--text-soft); font-weight:600; }
+  .activity .sub.transit{ display:flex; gap:6px; align-items:flex-start; background:rgba(91,138,114,.08); border:1px solid rgba(91,138,114,.35); border-radius:var(--radius); padding:7px 9px; margin-top:8px; color:var(--text-soft); }
+  .activity .sub.transit .icon{ flex-shrink:0; line-height:1; margin-top:1px; }
+  .activity .sub.transit b{ color:#8fc7a6; }
+  .activity .coords{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#5a5a5a; margin-top:8px; }
+
+  /* Budget recommendation callout */
+  #budgetBox{ display:none; margin-top:12px; padding:12px 14px; background:rgba(201,162,39,.08); border:1px solid rgba(201,162,39,.4); border-radius:var(--radius); }
+  #budgetBox.show{ display:block; }
+  #budgetBox .label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-2); margin-bottom:5px; }
+  #budgetBox p{ margin:0; font-size:13px; color:var(--text-soft); }
+
+  /* Food & stay recommendation lists */
+  #foodStayBox{ display:none; margin-top:14px; }
+  #foodStayBox.show{ display:block; }
+  .fs-section .label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent-2); margin-bottom:7px; }
+  .fs-item{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:10px 12px; margin-bottom:7px; }
+  .fs-item .fs-top{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .fs-item .fs-name{ font-family:'Space Grotesk',sans-serif; font-weight:600; color:var(--text); font-size:13px; }
+  .fs-item .fs-tag{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--text-dim); white-space:nowrap; }
+  .fs-item .fs-note{ font-size:12px; color:var(--text-soft); margin-top:4px; }
+
+  /* Map marker aesthetics */
+  .stop-marker{ display:flex; align-items:center; justify-content:center; }
+  .stop-marker .pin{
+    width:26px; height:26px; border-radius:50% 50% 50% 0; transform:rotate(-45deg);
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,.5);
+  }
+  .stop-marker .pin span{ transform:rotate(45deg); font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; color:#fff; }
+  .stop-marker .pin.food-pin{ background:var(--accent-2); }
+  .stop-marker .pin.stay-pin{ background:#4A7CB5; }
+  .stop-marker .pin span.emoji{ transform:rotate(45deg); font-size:12px; }
+  .leaflet-popup-content-wrapper{ box-shadow:0 6px 20px rgba(0,0,0,.45); }
+  .popup-card .p-day{ font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:var(--accent-2); margin-bottom:3px; }
+  .popup-card .p-loc{ font-family:'Space Grotesk',sans-serif; font-weight:700; color:var(--text); font-size:13.5px; margin-bottom:3px; }
+  .popup-card .p-time{ font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--text-dim); margin-bottom:5px; }
+  .popup-card .p-desc{ font-size:12px; color:var(--text-soft); }
+
+  #status{ padding:60px 24px; text-align:center; color:var(--text-dim); font-size:13.5px; display:none; }
+  #status.show{ display:block; }
+  #errorBox{ display:none; margin:20px 24px; padding:14px 16px; background:#2a1712; border:1px solid var(--accent); border-radius:var(--radius); color:#f0c4b4; font-size:13px; }
+  #errorBox.show{ display:block; }
+  .empty-state{ padding:80px 24px; text-align:center; color:var(--text-dim); }
+  .empty-state .display{ font-size:18px; color:var(--text); margin-bottom:6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><h1>Johar Jharkhand</h1><span class="tag">AI Trip Architect</span></div>
+  <p>Tell us how you like to travel — get a day-by-day plan plotted on the map.</p>
+</header>
+<div class="motif"></div>
+
+<main>
+  <section id="panel">
+    <h2>Plan your trip</h2>
+    <form id="tripForm">
+      <div class="field-row">
+        <div class="field">
+          <label for="startLocation">Start location</label>
+          <select id="startLocation">
+            <option>Ranchi</option><option>Jamshedpur</option><option>Deoghar</option>
+            <option>Dhanbad</option><option>Giridih</option><option>Hazaribagh</option><option>Bokaro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="endLocation">End location</label>
+          <select id="endLocation">
+            <option>Ranchi</option><option>Jamshedpur</option><option>Deoghar</option>
+            <option>Dhanbad</option><option>Giridih</option><option>Hazaribagh</option><option selected>Netarhat</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="duration">Duration (days)</label>
+          <select id="duration"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>7</option></select>
+        </div>
+        <div class="field">
+          <label for="month">Travel month</label>
+          <select id="month">
+            <option>January</option><option>February</option><option>March</option><option>April</option>
+            <option>May</option><option>June</option><option>July</option><option>August</option>
+            <option>September</option><option selected>October</option><option>November</option><option>December</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="groupType">Group type</label>
+        <select id="groupType"><option>Solo</option><option>Friends</option><option>Family</option><option>Senior Citizens</option><option>Couple</option></select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="pace">Travel pace</label>
+          <select id="pace"><option>Relaxed</option><option selected>Balanced</option><option>Fast-Paced</option></select>
+        </div>
+        <div class="field">
+          <label for="budget">Budget</label>
+          <select id="budget"><option>Budget</option><option selected>Mid-Range</option><option>Eco-Luxury</option></select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="interests">Interests</label>
+        <div class="interest-pills" id="interests" role="group" aria-label="Interests">
+          <button type="button" class="interest-pill active" data-value="Eco-Nature"><span class="dot"></span>Eco-Nature</button>
+          <button type="button" class="interest-pill active" data-value="Tribal Culture"><span class="dot"></span>Tribal Culture</button>
+          <button type="button" class="interest-pill" data-value="Spiritual"><span class="dot"></span>Spiritual</button>
+          <button type="button" class="interest-pill" data-value="Adventure"><span class="dot"></span>Adventure</button>
+          <button type="button" class="interest-pill" data-value="Wildlife"><span class="dot"></span>Wildlife</button>
+        </div>
+        <div class="interest-hint">Tap to select as many as you like</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="transport">Transport mode</label>
+          <select id="transport"><option>Taxi</option><option>Bus</option><option>Bike</option></select>
+        </div>
+        <div class="field">
+          <label for="accommodation">Accommodation</label>
+          <select id="accommodation"><option>Homestays</option><option>Eco-Resorts</option><option>Hotels</option></select>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="diet">Dietary choice</label>
+          <select id="diet"><option>Non-Veg</option><option>Pure Veg</option><option>Jain</option></select>
+        </div>
+        <div class="field">
+          <label for="accessibility">Accessibility</label>
+          <select id="accessibility"><option>Standard</option><option>Low Mobility</option><option>Child Friendly</option><option>High Endurance</option></select>
+        </div>
+      </div>
+
+      <button type="submit" id="generateBtn">Generate itinerary</button>
+    </form>
+  </section>
+
+  <section id="results">
+    <div id="map"></div>
+    <div id="summaryBar">
+      <div class="meta" id="summaryMeta"></div>
+      <h2 id="summaryTitle"></h2>
+      <p id="summaryText"></p>
+      <div id="budgetBox">
+        <div class="label">Budget recommendation</div>
+        <p id="budgetText"></p>
+      </div>
+      <div id="foodStayBox">
+        <div class="fs-section">
+          <div class="label">Where to eat along the way</div>
+          <div id="restaurantList"></div>
+        </div>
+        <div class="fs-section" style="margin-top:14px;">
+          <div class="label">Where to stay along the way</div>
+          <div id="accommodationList"></div>
+        </div>
+      </div>
+    </div>
+    <div id="status">Composing your route across Jharkhand…</div>
+    <div id="errorBox"></div>
+    <div id="timeline">
+      <div class="empty-state" id="emptyState">
+        <div class="display">No itinerary yet</div>
+        <p>Fill in your preferences and generate a plan to see it here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
+<script>
+/* =========================================================
+   API CONFIGURATION
+   The actual key lives in public/config.js (NOT uploaded to
+   GitHub — see .gitignore). Edit the key there, not here.
+   ========================================================= */
+const GEMINI_API_KEY = window.GEMINI_API_KEY || "";
+const GEMINI_MODEL = "gemini-3.6-flash";
+/* ========================================================= */
+
+const SYSTEM_PROMPT = `You are the AI itinerary generator for "Johar Jharkhand", a eco and cultural tourism platform. Generate a personalized travel plan in strict raw JSON format for rendering on an interactive OpenStreetMap (Leaflet.js) map.
+
+RULES:
+1. GEOGRAPHY & ROUTING: Sequence stops logically from the chosen Start Location to the End Location. Calculate realistic travel times.
+2. OPENMAPS DATA: Provide exact decimal Latitude and Longitude for EVERY activity, plus an array of [lat, lng] pairs under routePolylineCoordinates to draw the trip path on OpenStreetMap.
+3. CULTURE & ECO: Highlight tribal culture (Santhal, Oraon, Sohrai art, Dokra crafts) and practical eco-friendly tips.
+4. FOOD & DIET: Recommend local dishes (Dhuska, Chilka Roti, Rugra, Litti Chokha) matching the user's dietary rule.
+5. PUBLIC TRANSPORT: For EVERY activity, include short, practical directions on how to reach that spot using public transport (state bus/JRTC bus routes, shared shuttles/autos, nearest railway station, or local taxi stand), even when the user's chosen transport mode is Taxi or Bike — this is for reference/backup options.
+6. BUDGET FOR SPECIAL GROUPS: Tailor a short budget recommendation to the Group Type and Accessibility. For "Senior Citizens" or "Low Mobility", prioritize comfort — private taxis over shared transport, shorter travel legs, accessible stays — and note the likely cost trade-off. For "Adventure"/trekking-focused interests, mention gear rental, permits/entry fees, and guide costs. Put this in the top-level "budgetRecommendations" field.
+7. NO MARKDOWN OR EXTRA TEXT: Return raw JSON ONLY. Do NOT use \`\`\`json code blocks or introductory text.
+8. RESTAURANTS ALONG THE ROUTE: Recommend 3-6 restaurants or food stalls spaced along the route between the Start and End Location. Every restaurant MUST match the user's Dietary Choice exactly (Pure Veg → vegetarian-only or veg-friendly places; Non-Veg → places serving non-veg Jharkhand dishes; Jain → places able to prepare no-onion-no-garlic food). Include lat/lng for each.
+9. ACCOMMODATION ALONG THE ROUTE: Recommend 2-4 places to stay spaced along the route, matching the user's Accommodation preference (Homestays / Eco-Resorts / Hotels) and Budget level. Include lat/lng for each.
+
+JSON SCHEMA:
+{
+  "themeConfig": { "primaryColor": "#D95D39", "backgroundColor": "#121212", "cardBackgroundColor": "#1E1E1E" },
+  "tripTitle": "String - Catchy title",
+  "startingCity": "String",
+  "endingCity": "String",
+  "totalDays": "Number",
+  "summary": "String - 2-sentence trip summary",
+  "budgetRecommendations": "String - 2-3 sentence budget guidance tailored to the group type (e.g. Senior Citizens comfort/cost trade-offs, Trekkers/Adventure gear & permit costs)",
+  "openStreetMapConfig": {
+    "defaultCenterLat": 23.3441,
+    "defaultCenterLng": 85.3096,
+    "defaultZoom": 8,
+    "routePolylineCoordinates": [[23.3441, 85.3096], [23.4474, 85.6534]]
+  },
+  "restaurantRecommendations": [
+    {
+      "name": "String",
+      "latitude": "Number",
+      "longitude": "Number",
+      "cuisineType": "String",
+      "dietSuitability": "String - must match the user's Dietary Choice",
+      "priceRange": "String (Budget/Mid-Range/Premium)",
+      "note": "String - why recommended, near which stop/day"
+    }
+  ],
+  "accommodationRecommendations": [
+    {
+      "name": "String",
+      "latitude": "Number",
+      "longitude": "Number",
+      "type": "String (Homestay/Eco-Resort/Hotel)",
+      "priceRange": "String (Budget/Mid-Range/Premium)",
+      "note": "String - proximity to the day's stops, amenities"
+    }
+  ],
+  "itinerary": [
+    {
+      "day": 1,
+      "theme": "String - Day focus",
+      "activities": [
+        {
+          "timeSlot": "String (e.g., Morning 08:30 AM - 11:30 AM)",
+          "locationName": "String",
+          "latitude": "Number",
+          "longitude": "Number",
+          "category": "String (Eco-Nature / Tribal Culture / Spiritual / Adventure / Food)",
+          "activityDescription": "String",
+          "culturalOrEcoTip": "String",
+          "recommendedFood": "String",
+          "howToReachByPublicTransport": "String - practical public transport directions to this spot"
+        }
+      ]
+    }
+  ]
+}`;
+
+let map = null;
+let markersLayer = null;
+let routeLayer = null;
+const DAY_COLORS = ['#D95D39','#C9A227','#5B8A72','#4A7CB5','#A15BC9','#C9705B','#7BA65B'];
+
+function buildUserPrompt(p){
+  return `USER INPUT PARAMETERS
+- Duration: ${p.duration} Days
+- Travel Month: ${p.month}
+- Start Location: ${p.startLocation}
+- End Location: ${p.endLocation}
+- Group Type: ${p.groupType}
+- Travel Pace: ${p.pace}
+- Interests: ${p.interests.join(', ')}
+- Budget: ${p.budget}
+- Transport Mode: ${p.transport}
+- Accommodation: ${p.accommodation}
+- Dietary Choice: ${p.diet}
+- Mobility/Accessibility: ${p.accessibility}
+
+Generate the itinerary now, following the schema exactly.`;
+}
+
+document.querySelectorAll('.interest-pill').forEach(pill => {
+  pill.addEventListener('click', () => pill.classList.toggle('active'));
+});
+
+function collectParams(){
+  const interests = Array.from(document.querySelectorAll('.interest-pill.active')).map(p => p.dataset.value);
+  return {
+    startLocation: document.getElementById('startLocation').value,
+    endLocation: document.getElementById('endLocation').value,
+    duration: document.getElementById('duration').value,
+    month: document.getElementById('month').value,
+    groupType: document.getElementById('groupType').value,
+    pace: document.getElementById('pace').value,
+    interests: interests.length ? interests : ['Eco-Nature'],
+    budget: document.getElementById('budget').value,
+    transport: document.getElementById('transport').value,
+    accommodation: document.getElementById('accommodation').value,
+    diet: document.getElementById('diet').value,
+    accessibility: document.getElementById('accessibility').value
+  };
+}
+
+function setLoading(isLoading){
+  document.getElementById('generateBtn').disabled = isLoading;
+  document.getElementById('generateBtn').textContent = isLoading ? 'Composing…' : 'Generate itinerary';
+  document.getElementById('status').classList.toggle('show', isLoading);
+  if(isLoading) document.getElementById('errorBox').classList.remove('show');
+}
+
+function showError(msg){
+  const box = document.getElementById('errorBox');
+  box.textContent = msg;
+  box.classList.add('show');
+}
+
+function ensureMap(centerLat, centerLng, zoom){
+  if(!map){
+    map = L.map('map', { scrollWheelZoom: true }).setView([centerLat, centerLng], zoom || 8);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 18
+    }).addTo(map);
+  } else {
+    map.setView([centerLat, centerLng], zoom || 8);
+  }
+  if(markersLayer) markersLayer.clearLayers(); else markersLayer = L.layerGroup().addTo(map);
+  if(routeLayer){ map.removeLayer(routeLayer); routeLayer = null; }
+}
+
+function renderMap(data){
+  const cfg = data.openStreetMapConfig || { defaultCenterLat: 23.3441, defaultCenterLng: 85.3096, defaultZoom: 8 };
+  ensureMap(cfg.defaultCenterLat, cfg.defaultCenterLng, cfg.defaultZoom);
+
+  const bounds = [];
+  if(Array.isArray(cfg.routePolylineCoordinates) && cfg.routePolylineCoordinates.length > 1){
+    routeLayer = L.polyline(cfg.routePolylineCoordinates, { color:'#D95D39', weight:3, opacity:0.7, dashArray:'2 8' }).addTo(map);
+    bounds.push(...cfg.routePolylineCoordinates);
+  }
+
+  (data.itinerary || []).forEach((day, dIdx) => {
+    const color = DAY_COLORS[dIdx % DAY_COLORS.length];
+    (day.activities || []).forEach((act, aIdx) => {
+      if(typeof act.latitude !== 'number' || typeof act.longitude !== 'number') return;
+      const coord = [act.latitude, act.longitude];
+      bounds.push(coord);
+      const icon = L.divIcon({
+        className: 'stop-marker',
+        html: `<div class="pin" style="background:${color};"><span>${aIdx + 1}</span></div>`,
+        iconSize: [26, 26],
+        iconAnchor: [13, 24],
+        popupAnchor: [0, -22]
+      });
+      L.marker(coord, { icon })
+        .addTo(markersLayer)
+        .bindPopup(`
+          <div class="popup-card">
+            <div class="p-day">Day ${day.day} · Stop ${aIdx + 1}</div>
+            <div class="p-loc">${escapeHtml(act.locationName || '')}</div>
+            <div class="p-time">${escapeHtml(act.timeSlot || '')}</div>
+            <div class="p-desc">${escapeHtml((act.activityDescription||'').slice(0,140))}</div>
+          </div>
+        `);
+    });
+  });
+
+  (data.restaurantRecommendations || []).forEach(r => {
+    if(typeof r.latitude !== 'number' || typeof r.longitude !== 'number') return;
+    const coord = [r.latitude, r.longitude];
+    bounds.push(coord);
+    const icon = L.divIcon({
+      className: 'stop-marker',
+      html: `<div class="pin food-pin"><span class="emoji">🍽</span></div>`,
+      iconSize: [26, 26], iconAnchor: [13, 24], popupAnchor: [0, -22]
+    });
+    L.marker(coord, { icon }).addTo(markersLayer).bindPopup(`
+      <div class="popup-card">
+        <div class="p-day">Restaurant · ${escapeHtml(r.dietSuitability || '')}</div>
+        <div class="p-loc">${escapeHtml(r.name || '')}</div>
+        <div class="p-time">${escapeHtml(r.cuisineType || '')} · ${escapeHtml(r.priceRange || '')}</div>
+        <div class="p-desc">${escapeHtml((r.note||'').slice(0,140))}</div>
+      </div>
+    `);
+  });
+
+  (data.accommodationRecommendations || []).forEach(a => {
+    if(typeof a.latitude !== 'number' || typeof a.longitude !== 'number') return;
+    const coord = [a.latitude, a.longitude];
+    bounds.push(coord);
+    const icon = L.divIcon({
+      className: 'stop-marker',
+      html: `<div class="pin stay-pin"><span class="emoji">🛏</span></div>`,
+      iconSize: [26, 26], iconAnchor: [13, 24], popupAnchor: [0, -22]
+    });
+    L.marker(coord, { icon }).addTo(markersLayer).bindPopup(`
+      <div class="popup-card">
+        <div class="p-day">Stay · ${escapeHtml(a.type || '')}</div>
+        <div class="p-loc">${escapeHtml(a.name || '')}</div>
+        <div class="p-time">${escapeHtml(a.priceRange || '')}</div>
+        <div class="p-desc">${escapeHtml((a.note||'').slice(0,140))}</div>
+      </div>
+    `);
+  });
+
+  if(bounds.length) map.fitBounds(bounds, { padding:[30,30] });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str == null ? '' : String(str);
+  return div.innerHTML;
+}
+
+function renderTimeline(data){
+  const container = document.getElementById('timeline');
+  container.innerHTML = '';
+  (data.itinerary || []).forEach((day, dIdx) => {
+    const block = document.createElement('div');
+    const head = document.createElement('div');
+    head.className = 'day-head';
+    head.innerHTML = `<span class="day-num">${day.day}</span><h3>${escapeHtml(day.theme || 'Day ' + day.day)}</h3>`;
+    block.appendChild(head);
+
+    (day.activities || []).forEach(act => {
+      const card = document.createElement('div');
+      card.className = 'activity';
+      card.style.borderLeftColor = DAY_COLORS[dIdx % DAY_COLORS.length];
+      card.innerHTML = `
+        <div class="row1">
+          <div class="loc">${escapeHtml(act.locationName || '')}</div>
+          <div class="time">${escapeHtml(act.timeSlot || '')}</div>
+        </div>
+        <div class="cat">${escapeHtml(act.category || '')}</div>
+        <div class="desc">${escapeHtml(act.activityDescription || '')}</div>
+        ${act.culturalOrEcoTip ? `<div class="sub"><b>Eco / cultural tip</b> — ${escapeHtml(act.culturalOrEcoTip)}</div>` : ''}
+        ${act.recommendedFood ? `<div class="sub"><b>Try</b> — ${escapeHtml(act.recommendedFood)}</div>` : ''}
+        ${act.howToReachByPublicTransport ? `<div class="sub transit"><span class="icon">🚌</span><span><b>Public transport</b> — ${escapeHtml(act.howToReachByPublicTransport)}</span></div>` : ''}
+        <div class="coords">${typeof act.latitude === 'number' ? act.latitude.toFixed(4) : '—'}, ${typeof act.longitude === 'number' ? act.longitude.toFixed(4) : '—'}</div>
+      `;
+      block.appendChild(card);
+    });
+    container.appendChild(block);
+  });
+}
+
+function renderFoodAndStay(data){
+  const box = document.getElementById('foodStayBox');
+  const restaurants = data.restaurantRecommendations || [];
+  const stays = data.accommodationRecommendations || [];
+
+  const restList = document.getElementById('restaurantList');
+  restList.innerHTML = restaurants.map(r => `
+    <div class="fs-item">
+      <div class="fs-top"><span class="fs-name">${escapeHtml(r.name || '')}</span><span class="fs-tag">${escapeHtml(r.priceRange || '')}</span></div>
+      <div class="fs-note">${escapeHtml(r.cuisineType || '')} · ${escapeHtml(r.dietSuitability || '')}${r.note ? ' — ' + escapeHtml(r.note) : ''}</div>
+    </div>
+  `).join('');
+
+  const stayList = document.getElementById('accommodationList');
+  stayList.innerHTML = stays.map(a => `
+    <div class="fs-item">
+      <div class="fs-top"><span class="fs-name">${escapeHtml(a.name || '')}</span><span class="fs-tag">${escapeHtml(a.priceRange || '')}</span></div>
+      <div class="fs-note">${escapeHtml(a.type || '')}${a.note ? ' — ' + escapeHtml(a.note) : ''}</div>
+    </div>
+  `).join('');
+
+  box.classList.toggle('show', restaurants.length > 0 || stays.length > 0);
+}
+
+function renderSummary(data){
+  document.getElementById('summaryBar').classList.add('show');
+  document.getElementById('summaryTitle').textContent = data.tripTitle || 'Your Jharkhand Itinerary';
+  document.getElementById('summaryMeta').textContent = `${data.startingCity || ''} → ${data.endingCity || ''} · ${data.totalDays || ''} days · ${data.budget || ''}`;
+  document.getElementById('summaryText').textContent = data.summary || '';
+  const budgetBox = document.getElementById('budgetBox');
+  if(data.budgetRecommendations){
+    document.getElementById('budgetText').textContent = data.budgetRecommendations;
+    budgetBox.classList.add('show');
+  } else {
+    budgetBox.classList.remove('show');
+  }
+  document.getElementById('emptyState')?.remove();
+}
+
+async function generateItinerary(params){
+  if(!GEMINI_API_KEY || GEMINI_API_KEY === "YOUR_GEMINI_API_KEY_HERE"){
+    throw new Error('No API key set. Paste your Gemini key into the GEMINI_API_KEY constant near the top of the script.');
+  }
+  const response = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts: [{ text: buildUserPrompt(params) }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.7 }
+      })
+    }
+  );
+
+  if(!response.ok){
+    const errText = await response.text();
+    throw new Error('Gemini API error (status ' + response.status + '): ' + errText.slice(0,200));
+  }
+  const data = await response.json();
+  const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+  if(!text) throw new Error('No content returned from Gemini.');
+  return JSON.parse(text);
+}
+
+document.getElementById('tripForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const params = collectParams();
+  setLoading(true);
+  try{
+    const data = await generateItinerary(params);
+    renderSummary(data);
+    renderMap(data);
+    renderTimeline(data);
+    renderFoodAndStay(data);
+  } catch(err){
+    showError(err.message || 'Something went wrong generating your itinerary.');
+  } finally {
+    setLoading(false);
+  }
+});
+
+ensureMap(23.3441, 85.3096, 7);
+</script>
+</body>
+</html>

@@ -1,0 +1,1411 @@
+[
+  {
+    "district": "Ranchi",
+    "slug": "ranchi",
+    "division": "South Chotanagpur",
+    "geoName": "Ranchi",
+    "personas": [
+      "waterfall",
+      "spiritual",
+      "forest"
+    ],
+    "images": [
+      "/images/HUNDRU.webp",
+      "/images/patratu.jpg",
+      "/images/STATE MUSEM (1).jpeg"
+    ],
+    "description": "Known as the City of Waterfalls, Ranchi offers stunning natural cascades alongside rich cultural landmarks. Visitors can explore scenic lakes, ancient temples, and local museums celebrating tribal heritage.",
+    "eco_spots": [
+      {
+        "name": "Hundru Falls",
+        "category": "Waterfall",
+        "coords": [
+          23.45,
+          85.665
+        ],
+        "image": "/images/HUNDRU.webp"
+      },
+      {
+        "name": "Jonha Falls (Gautamdhara)",
+        "category": "Waterfall",
+        "coords": [
+          23.342,
+          85.613
+        ],
+        "image": "/images/hundru.jfif"
+      },
+      {
+        "name": "Dassam Falls",
+        "category": "Waterfall",
+        "coords": [
+          23.144,
+          85.467
+        ],
+        "image": "/images/moti waterfall.webp"
+      },
+      {
+        "name": "Patratu Valley/Dam",
+        "category": "Valley",
+        "coords": [
+          23.64,
+          85.303
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Rock Garden",
+        "category": "Park",
+        "coords": [
+          23.404,
+          85.315
+        ],
+        "image": "/images/hero-bg.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Jagannath Temple (Dhurwa)",
+        "category": "Temple",
+        "coords": [
+          23.314,
+          85.279
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 1.png"
+      },
+      {
+        "name": "Pahari Mandir",
+        "category": "Temple",
+        "coords": [
+          23.37,
+          85.325
+        ],
+        "image": "/images/PARASNATH HILL 1.jpg"
+      },
+      {
+        "name": "Tagore Hill",
+        "category": "Heritage",
+        "coords": [
+          23.4,
+          85.336
+        ],
+        "image": "/images/NETARHAT.jpg"
+      },
+      {
+        "name": "State Museum Hotwar",
+        "category": "Museum",
+        "coords": [
+          23.415,
+          85.376
+        ],
+        "image": "/images/STATE MUSEM (1).jpeg"
+      },
+      {
+        "name": "Sun Temple (Bundu)",
+        "category": "Temple",
+        "coords": [
+          23.176,
+          85.591
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 2.jpg"
+      }
+    ]
+  },
+  {
+    "district": "Latehar",
+    "slug": "latehar",
+    "division": "Palamu",
+    "geoName": "Latehar",
+    "personas": [
+      "forest",
+      "waterfall"
+    ],
+    "images": [
+      "/images/NETARHAT.jpg",
+      "/images/eco-trail.png",
+      "/images/mahuadanr wolf sanctuary.jfif"
+    ],
+    "description": "Home to the lush forests of Netarhat and dense tiger reserves, Latehar is a prime destination for wildlife lovers. It features Jharkhand's highest waterfall alongside historic forest fortresses.",
+    "eco_spots": [
+      {
+        "name": "Lodh Falls",
+        "category": "Waterfall",
+        "coords": [
+          23.466,
+          84.227
+        ],
+        "image": "/images/HUNDRU.webp"
+      },
+      {
+        "name": "Betla National Park",
+        "category": "Sanctuary",
+        "coords": [
+          23.887,
+          84.194
+        ],
+        "image": "/images/eco-trail.png"
+      },
+      {
+        "name": "Kechki River Confluence",
+        "category": "River",
+        "coords": [
+          23.95,
+          84.18
+        ],
+        "image": "/images/patratu.jpg"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Historic Palamu Forts",
+        "category": "Fort",
+        "coords": [
+          23.91,
+          84.23
+        ],
+        "image": "/images/tribal-guide.png"
+      },
+      {
+        "name": "Mahuadanr Tribal Villages",
+        "category": "Village",
+        "coords": [
+          23.4,
+          84.11
+        ],
+        "image": "/images/mahuadanr wolf sanctuary.jfif"
+      }
+    ]
+  },
+  {
+    "district": "West Singhbhum (Chaibasa)",
+    "slug": "west-singhbhum",
+    "division": "Kolhan",
+    "geoName": "West Singhbhum",
+    "personas": [
+      "forest",
+      "art"
+    ],
+    "images": [
+      "/images/eco-trail.png",
+      "/images/dalma wildlife.jfif",
+      "/images/moti waterfall.webp"
+    ],
+    "description": "Dominating this region is Asia's largest Sal forest, Saranda, making it a crucial ecological haven. The district is deeply tied to Ho tribal traditions and ancient archaeological sites.",
+    "eco_spots": [
+      {
+        "name": "Saranda Forest",
+        "category": "Forest",
+        "coords": [
+          22.35,
+          85.35
+        ],
+        "image": "/images/eco-trail.png"
+      },
+      {
+        "name": "Hirni Falls",
+        "category": "Waterfall",
+        "coords": [
+          22.75,
+          85.35
+        ],
+        "image": "/images/moti waterfall.webp"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Ho Tribal Villages",
+        "category": "Village",
+        "coords": [
+          22.555,
+          85.808
+        ],
+        "image": "/images/SANTHALI (1).jpeg"
+      },
+      {
+        "name": "Jagannath Temple at Benisagar",
+        "category": "Temple",
+        "coords": [
+          22.15,
+          85.75
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 2.jpg"
+      }
+    ]
+  },
+  {
+    "district": "East Singhbhum (Jamshedpur)",
+    "slug": "east-singhbhum",
+    "division": "Kolhan",
+    "geoName": "East Singhbhum",
+    "personas": [
+      "forest",
+      "art"
+    ],
+    "images": [
+      "/images/dalma wildlife.jfif",
+      "/images/PAITKAR.jpeg",
+      "/images/PAIKA (1).jpeg"
+    ],
+    "description": "Surrounded by the Dalma Hills, East Singhbhum blends urban development with wildlife conservation. It is celebrated for its elephant sanctuary, peaceful lakes, and traditional martial art heritage.",
+    "eco_spots": [
+      {
+        "name": "Dalma Wildlife Sanctuary",
+        "category": "Sanctuary",
+        "coords": [
+          22.9,
+          86.21
+        ],
+        "image": "/images/dalma wildlife.jfif"
+      },
+      {
+        "name": "Dimna Lake",
+        "category": "Lake",
+        "coords": [
+          22.86,
+          86.25
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Burudih Dam (Ghatshila)",
+        "category": "Dam",
+        "coords": [
+          22.59,
+          86.47
+        ],
+        "image": "/images/Udhwa Lake Bird Sanctuary.jfif"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Rankini Temple (Jadugora)",
+        "category": "Temple",
+        "coords": [
+          22.65,
+          86.35
+        ],
+        "image": "/images/CHHINNAMASTA TEMPLE 1.jpeg"
+      },
+      {
+        "name": "Firkal Martial Dance Heritage Sites",
+        "category": "Dance",
+        "coords": [
+          22.8,
+          86.2
+        ],
+        "image": "/images/PAIKA (1).jpeg"
+      },
+      {
+        "name": "Bibhutibhushan Bandopadhyay's Historic Cottage",
+        "category": "Heritage",
+        "coords": [
+          22.585,
+          86.476
+        ],
+        "image": "/images/STATE MUSEM (2).jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Deoghar",
+    "slug": "deoghar",
+    "division": "Santhal Pargana",
+    "geoName": "Deoghar",
+    "personas": [
+      "spiritual"
+    ],
+    "images": [
+      "/images/BAIDYANATH TEMPLE 1.png",
+      "/images/BAIDYANATH TEMPLE 2.jpg",
+      "/images/PARASNATH HILL 1.jpg"
+    ],
+    "description": "Deoghar is a prominent spiritual and eco-tourism center defined by ancient pilgrimage sites and rolling green hills. It features popular ropeways, natural caves, and vibrant religious festivals.",
+    "eco_spots": [
+      {
+        "name": "Trikuta Hills",
+        "category": "Hills",
+        "coords": [
+          24.49,
+          86.7
+        ],
+        "image": "/images/PARASNATH HILL 1.jpg"
+      },
+      {
+        "name": "Tapovan Caves",
+        "category": "Caves",
+        "coords": [
+          24.5,
+          86.68
+        ],
+        "image": "/images/NETARHAT.jpg"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Baba Baidyanath Jyotirlinga Temple",
+        "category": "Temple",
+        "coords": [
+          24.492,
+          86.7
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 1.png"
+      },
+      {
+        "name": "Naulakha Temple",
+        "category": "Temple",
+        "coords": [
+          24.495,
+          86.703
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 2.jpg"
+      },
+      {
+        "name": "Rikhiapeeth Ashram",
+        "category": "Ashram",
+        "coords": [
+          24.47,
+          86.7
+        ],
+        "image": "/images/MALUTI.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Giridih",
+    "slug": "giridih",
+    "division": "North Chotanagpur",
+    "geoName": "Giridih",
+    "personas": [
+      "spiritual",
+      "waterfall"
+    ],
+    "images": [
+      "/images/PARASNATH HILL 1.jpg",
+      "/images/PARASNATH HILL 2.jpg",
+      "/images/URSI FALLS.jfif"
+    ],
+    "description": "Giridih is famous for Parasnath Hill, the highest peak in Jharkhand and a major pilgrimage location. The district is dotted with scenic waterfalls, reservoirs, and natural parks.",
+    "eco_spots": [
+      {
+        "name": "Usri Falls",
+        "category": "Waterfall",
+        "coords": [
+          24.18,
+          86.3
+        ],
+        "image": "/images/URSI FALLS.jfif"
+      },
+      {
+        "name": "Khandoli Park & Dam",
+        "category": "Park",
+        "coords": [
+          24.19,
+          86.32
+        ],
+        "image": "/images/patratu.jpg"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Parasnath Hill (Shikharji)",
+        "category": "Temple",
+        "coords": [
+          23.96,
+          86.14
+        ],
+        "image": "/images/PARASNATH HILL 1.jpg"
+      },
+      {
+        "name": "Langta Baba Samadhi",
+        "category": "Heritage",
+        "coords": [
+          24.18,
+          86.3
+        ],
+        "image": "/images/PARASNATH HILL 2.jpg"
+      }
+    ]
+  },
+  {
+    "district": "Hazaribagh",
+    "slug": "hazaribagh",
+    "division": "North Chotanagpur",
+    "geoName": "Hazaribagh",
+    "personas": [
+      "art",
+      "forest"
+    ],
+    "images": [
+      "/images/SOHRAI PAINTING.jpeg",
+      "/images/KHOVAR PAINTING.jpeg",
+      "/images/eco-trail.png"
+    ],
+    "description": "Renowned for its vast wildlife sanctuary and scenic hills, Hazaribagh offers rich biodiversity. Culturally, it is world-famous for prehistoric rock art and traditional Sohrai and Khovar paintings.",
+    "eco_spots": [
+      {
+        "name": "Hazaribagh Wildlife Sanctuary",
+        "category": "Sanctuary",
+        "coords": [
+          24.14,
+          85.36
+        ],
+        "image": "/images/eco-trail.png"
+      },
+      {
+        "name": "Canary Hill",
+        "category": "Hills",
+        "coords": [
+          23.99,
+          85.36
+        ],
+        "image": "/images/NETARHAT.jpg"
+      },
+      {
+        "name": "Hazaribagh Lake",
+        "category": "Lake",
+        "coords": [
+          23.99,
+          85.37
+        ],
+        "image": "/images/patratu.jpg"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Isko Rock Paintings",
+        "category": "Art",
+        "coords": [
+          24.08,
+          85.5
+        ],
+        "image": "/images/KHOVAR PAINTING.jpeg"
+      },
+      {
+        "name": "Sanskriti Museum & Art Gallery",
+        "category": "Museum",
+        "coords": [
+          23.99,
+          85.36
+        ],
+        "image": "/images/SOHRAI PAINTING.jpeg"
+      },
+      {
+        "name": "Pakri Barwadih Megalith Site",
+        "category": "Heritage",
+        "coords": [
+          23.93,
+          85.02
+        ],
+        "image": "/images/TRIBAL MUSEUM.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Dumka",
+    "slug": "dumka",
+    "division": "Santhal Pargana",
+    "geoName": "Dumka",
+    "personas": [
+      "spiritual",
+      "art"
+    ],
+    "images": [
+      "/images/MALUTI.jpeg",
+      "/images/SANTHALI (1).jpeg",
+      "/images/SOHRAI.jpeg"
+    ],
+    "description": "Situated in the Santhal Pargana region, Dumka features scenic river dams and natural thermal springs. It is home to historic terracotta temples and deep Santhal cultural roots.",
+    "eco_spots": [
+      {
+        "name": "Massanjore Dam (Canada Dam)",
+        "category": "Dam",
+        "coords": [
+          24.25,
+          87.31
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Tatloi Hot Springs",
+        "category": "Hot Spring",
+        "coords": [
+          24.27,
+          87.25
+        ],
+        "image": "/images/moti waterfall.webp"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Maluti Temple Village",
+        "category": "Temple",
+        "coords": [
+          24.16,
+          87.68
+        ],
+        "image": "/images/MALUTI.jpeg"
+      },
+      {
+        "name": "Basukinath Dham",
+        "category": "Temple",
+        "coords": [
+          24.38,
+          87.08
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 2.jpg"
+      }
+    ]
+  },
+  {
+    "district": "Khunti",
+    "slug": "khunti",
+    "division": "South Chotanagpur",
+    "geoName": "Khunti",
+    "personas": [
+      "waterfall",
+      "art"
+    ],
+    "images": [
+      "/images/hundru.jfif",
+      "/images/dokra-craft.png",
+      "/images/tribal-guide.png"
+    ],
+    "description": "Khunti boasts numerous cascading waterfalls and tranquil natural spots. It holds immense historical significance as the birthplace of legendary tribal freedom fighter Birsa Munda.",
+    "eco_spots": [
+      {
+        "name": "Panchghagh Falls",
+        "category": "Waterfall",
+        "coords": [
+          22.97,
+          85.28
+        ],
+        "image": "/images/HUNDRU.webp"
+      },
+      {
+        "name": "Perwa Ghagh Falls",
+        "category": "Waterfall",
+        "coords": [
+          23,
+          85.3
+        ],
+        "image": "/images/hundru.jfif"
+      },
+      {
+        "name": "Rani Falls",
+        "category": "Waterfall",
+        "coords": [
+          23.02,
+          85.32
+        ],
+        "image": "/images/moti waterfall.webp"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Ulihatu (Birthplace of Bhagwan Birsa Munda)",
+        "category": "Heritage",
+        "coords": [
+          23.07,
+          85.28
+        ],
+        "image": "/images/tribal-guide.png"
+      },
+      {
+        "name": "Dombari Buru Rebellion Site",
+        "category": "Heritage",
+        "coords": [
+          22.95,
+          85.27
+        ],
+        "image": "/images/SANTHALI (2).jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Dhanbad",
+    "slug": "dhanbad",
+    "division": "North Chotanagpur",
+    "geoName": "Dhanbad",
+    "personas": [
+      "waterfall",
+      "spiritual"
+    ],
+    "images": [
+      "/images/patratu.jpg",
+      "/images/CHHINNAMASTA TEMPLE 1.jpeg",
+      "/images/hero-bg.png"
+    ],
+    "description": "Known primarily as a mining hub, Dhanbad also contains large lakes, greenery, and major dams. Ancient temples and archaeological sites provide a rich historical backdrop.",
+    "eco_spots": [
+      {
+        "name": "Maithon Dam",
+        "category": "Dam",
+        "coords": [
+          23.78,
+          86.81
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Panchet Dam",
+        "category": "Dam",
+        "coords": [
+          23.68,
+          86.76
+        ],
+        "image": "/images/Udhwa Lake Bird Sanctuary.jfif"
+      },
+      {
+        "name": "Topchanchi Lake",
+        "category": "Lake",
+        "coords": [
+          23.9,
+          86.2
+        ],
+        "image": "/images/hero-bg.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Kalyaneshwari Temple",
+        "category": "Temple",
+        "coords": [
+          23.77,
+          86.82
+        ],
+        "image": "/images/CHHINNAMASTA TEMPLE 1.jpeg"
+      },
+      {
+        "name": "Charak Pathar Archaeological Site",
+        "category": "Heritage",
+        "coords": [
+          23.8,
+          86.43
+        ],
+        "image": "/images/TRIBAL MUSEUM.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Ramgarh",
+    "slug": "ramgarh",
+    "division": "North Chotanagpur",
+    "geoName": "Ramgarh",
+    "personas": [
+      "waterfall",
+      "spiritual"
+    ],
+    "images": [
+      "/images/patratu.jpg",
+      "/images/CHHINNAMASTA TEMPLE 1.jpeg",
+      "/images/CHHINNAMASTA TEMPLE 2.jpeg"
+    ],
+    "description": "Highlighted by the picturesque Patratu Valley, Ramgarh features winding mountain passes and riverways. It houses famous riverside pilgrimage sites and unique architectural heritage.",
+    "eco_spots": [
+      {
+        "name": "Patratu Valley & Dam",
+        "category": "Valley",
+        "coords": [
+          23.64,
+          85.28
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Dhawa Nala",
+        "category": "River",
+        "coords": [
+          23.63,
+          85.52
+        ],
+        "image": "/images/eco-trail.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Chhinnamasta Temple (Rajrappa)",
+        "category": "Temple",
+        "coords": [
+          23.63,
+          85.71
+        ],
+        "image": "/images/CHHINNAMASTA TEMPLE 1.jpeg"
+      },
+      {
+        "name": "Kaitha Shiv Mandir",
+        "category": "Temple",
+        "coords": [
+          23.63,
+          85.51
+        ],
+        "image": "/images/CHHINNAMASTA TEMPLE 2.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Chatra",
+    "slug": "chatra",
+    "division": "North Chotanagpur",
+    "geoName": "Chatra",
+    "personas": [
+      "waterfall",
+      "spiritual",
+      "forest"
+    ],
+    "images": [
+      "/images/moti waterfall.webp",
+      "/images/eco-trail.png",
+      "/images/MALUTI.jpeg"
+    ],
+    "description": "Chatra is a peaceful district filled with hidden waterfalls, green river valleys, and dense forests. It features Itkhori, a historic confluence point for Hinduism, Buddhism, and Jainism.",
+    "eco_spots": [
+      {
+        "name": "Tamasin Waterfall",
+        "category": "Waterfall",
+        "coords": [
+          24.2,
+          84.87
+        ],
+        "image": "/images/moti waterfall.webp"
+      },
+      {
+        "name": "Goa Waterfall",
+        "category": "Waterfall",
+        "coords": [
+          24.15,
+          84.85
+        ],
+        "image": "/images/HUNDRU.webp"
+      },
+      {
+        "name": "Bichkiliya River",
+        "category": "River",
+        "coords": [
+          24.18,
+          84.87
+        ],
+        "image": "/images/eco-trail.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Itkhori (Bhadrakali Temple)",
+        "category": "Temple",
+        "coords": [
+          24.29,
+          85.16
+        ],
+        "image": "/images/MALUTI.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Gumla",
+    "slug": "gumla",
+    "division": "South Chotanagpur",
+    "geoName": "Gumla",
+    "personas": [
+      "waterfall",
+      "forest",
+      "spiritual"
+    ],
+    "images": [
+      "/images/HUNDRU.webp",
+      "/images/eco-trail.png",
+      "/images/SARHUL.jpeg"
+    ],
+    "description": "Gumla combines natural waterfalls and wildlife sanctuaries with rich historical legends. It features ancient Nagvanshi palace ruins and sites connected to regional folklore.",
+    "eco_spots": [
+      {
+        "name": "Sadni Falls",
+        "category": "Waterfall",
+        "coords": [
+          23.04,
+          84.54
+        ],
+        "image": "/images/HUNDRU.webp"
+      },
+      {
+        "name": "Palkot Wildlife Sanctuary",
+        "category": "Sanctuary",
+        "coords": [
+          22.87,
+          84.64
+        ],
+        "image": "/images/eco-trail.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Navratangarh Fort",
+        "category": "Fort",
+        "coords": [
+          23.06,
+          84.54
+        ],
+        "image": "/images/tribal-guide.png"
+      },
+      {
+        "name": "Anjan Dham",
+        "category": "Temple",
+        "coords": [
+          23.13,
+          84.5
+        ],
+        "image": "/images/SARHUL.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Garhwa",
+    "slug": "garhwa",
+    "division": "Palamu",
+    "geoName": "Garhwa",
+    "personas": [
+      "waterfall",
+      "spiritual"
+    ],
+    "images": [
+      "/images/moti waterfall.webp",
+      "/images/NETARHAT.jpg",
+      "/images/BAIDYANATH TEMPLE 2.jpg"
+    ],
+    "description": "Located in the western tip of the state, Garhwa offers scenic river cascades and waterfalls. It is culturally famous for the historic Bansidhar Temple featuring a solid gold idol.",
+    "eco_spots": [
+      {
+        "name": "Sukhaldhari Waterfall",
+        "category": "Waterfall",
+        "coords": [
+          24.15,
+          83.81
+        ],
+        "image": "/images/moti waterfall.webp"
+      },
+      {
+        "name": "Gurdu Waterfalls",
+        "category": "Waterfall",
+        "coords": [
+          24.16,
+          83.82
+        ],
+        "image": "/images/NETARHAT.jpg"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Bansidhar Temple (Nagar Untari)",
+        "category": "Temple",
+        "coords": [
+          24.29,
+          83.34
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 2.jpg"
+      }
+    ]
+  },
+  {
+    "district": "Seraikela Kharsawan",
+    "slug": "seraikela-kharsawan",
+    "division": "Kolhan",
+    "geoName": "Saraikela-Kharsawan",
+    "personas": [
+      "art",
+      "waterfall"
+    ],
+    "images": [
+      "/images/PAIKA (1).jpeg",
+      "/images/PAIKA (2).jpeg",
+      "/images/SANTHALI (2).jpeg"
+    ],
+    "description": "Framed by large reservoirs and hills, this district is ideal for watersports and scenic views. It is world-renowned as the birthplace of the classical UNESCO-recognized Seraikela Chhau dance.",
+    "eco_spots": [
+      {
+        "name": "Chandil Dam & Lake",
+        "category": "Dam",
+        "coords": [
+          22.97,
+          86.02
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Palna Dam",
+        "category": "Dam",
+        "coords": [
+          22.74,
+          85.93
+        ],
+        "image": "/images/hero-bg.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Seraikela Palace",
+        "category": "Heritage",
+        "coords": [
+          22.7,
+          85.93
+        ],
+        "image": "/images/PAIKA (1).jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Bokaro",
+    "slug": "bokaro",
+    "division": "North Chotanagpur",
+    "geoName": "Bokaro",
+    "personas": [
+      "spiritual",
+      "forest"
+    ],
+    "images": [
+      "/images/patratu.jpg",
+      "/images/SANTHALI (3).jpeg",
+      "/images/hero-bg.png"
+    ],
+    "description": "Bokaro blends industrial lakes and eco-parks with deep tribal heritage. It houses Luguburu Ghantabari, the most sacred pilgrimage center for the Santhal community.",
+    "eco_spots": [
+      {
+        "name": "Garga Dam",
+        "category": "Dam",
+        "coords": [
+          23.67,
+          86.15
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Tenughat Dam",
+        "category": "Dam",
+        "coords": [
+          23.73,
+          85.85
+        ],
+        "image": "/images/Udhwa Lake Bird Sanctuary.jfif"
+      },
+      {
+        "name": "City Park",
+        "category": "Park",
+        "coords": [
+          23.67,
+          86.15
+        ],
+        "image": "/images/hero-bg.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Luguburu Ghantabari",
+        "category": "Temple",
+        "coords": [
+          23.78,
+          85.88
+        ],
+        "image": "/images/SANTHALI (3).jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Godda",
+    "slug": "godda",
+    "division": "Santhal Pargana",
+    "geoName": "Godda",
+    "personas": [
+      "spiritual",
+      "forest"
+    ],
+    "images": [
+      "/images/hero-bg.png",
+      "/images/MALUTI.jpeg",
+      "/images/NETARHAT.jpg"
+    ],
+    "description": "A tranquil agricultural and hilly region anchored by the peaceful Sundar Dam. It features famous local Shaktipeeth temples drawing regional visitors.",
+    "eco_spots": [
+      {
+        "name": "Sundar Dam",
+        "category": "Dam",
+        "coords": [
+          24.83,
+          87.22
+        ],
+        "image": "/images/hero-bg.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Yogini Ekansh Shaktipeeth Temple",
+        "category": "Temple",
+        "coords": [
+          24.83,
+          87.21
+        ],
+        "image": "/images/MALUTI.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Sahibganj",
+    "slug": "sahibganj",
+    "division": "Santhal Pargana",
+    "geoName": "Sahibganj",
+    "personas": [
+      "forest",
+      "waterfall"
+    ],
+    "images": [
+      "/images/Udhwa Lake Bird Sanctuary.jfif",
+      "/images/moti waterfall.webp",
+      "/images/hero-bg.png"
+    ],
+    "description": "Bordering the Ganges River, Sahibganj is home to vital bird sanctuaries and waterfalls. It preserves historic fort ruins and heritage trails along the riverbanks.",
+    "eco_spots": [
+      {
+        "name": "Udhwa Lake Bird Sanctuary",
+        "category": "Sanctuary",
+        "coords": [
+          24.97,
+          87.81
+        ],
+        "image": "/images/Udhwa Lake Bird Sanctuary.jfif"
+      },
+      {
+        "name": "Moti Jharna",
+        "category": "Waterfall",
+        "coords": [
+          25.05,
+          87.63
+        ],
+        "image": "/images/moti waterfall.webp"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Teliagarhi Fort Ruins",
+        "category": "Fort",
+        "coords": [
+          25.15,
+          87.75
+        ],
+        "image": "/images/tribal-guide.png"
+      },
+      {
+        "name": "Kanhaiya Sthan",
+        "category": "Temple",
+        "coords": [
+          25.24,
+          87.63
+        ],
+        "image": "/images/BAIDYANATH TEMPLE 1.png"
+      }
+    ]
+  },
+  {
+    "district": "Pakur",
+    "slug": "pakur",
+    "division": "Santhal Pargana",
+    "geoName": "Pakur",
+    "personas": [
+      "forest",
+      "spiritual"
+    ],
+    "images": [
+      "/images/eco-trail.png",
+      "/images/SANTHALI (1).jpeg",
+      "/images/MALUTI.jpeg"
+    ],
+    "description": "Pakur features peaceful eco-parks and green countrysides near the eastern border. Its history is marked by colonial-era defense towers built during the Santhal Rebellion.",
+    "eco_spots": [
+      {
+        "name": "Kanchangarai Eco Park",
+        "category": "Park",
+        "coords": [
+          24.63,
+          87.85
+        ],
+        "image": "/images/eco-trail.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Martello Tower",
+        "category": "Heritage",
+        "coords": [
+          24.63,
+          87.85
+        ],
+        "image": "/images/SANTHALI (1).jpeg"
+      },
+      {
+        "name": "Nityakali Mandir",
+        "category": "Temple",
+        "coords": [
+          24.64,
+          87.84
+        ],
+        "image": "/images/MALUTI.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Jamtara",
+    "slug": "jamtara",
+    "division": "Santhal Pargana",
+    "geoName": "Jamtara",
+    "personas": [
+      "forest",
+      "spiritual"
+    ],
+    "images": [
+      "/images/hero-bg.png",
+      "/images/MALUTI.jpeg",
+      "/images/THEKUA.jpeg"
+    ],
+    "description": "Characterized by rolling hills, rivers, and water bodies, Jamtara offers scenic countryside views. Visitors can explore regional palaces and ancient temples.",
+    "eco_spots": [
+      {
+        "name": "Parwatpur Hills",
+        "category": "Hills",
+        "coords": [
+          23.96,
+          86.83
+        ],
+        "image": "/images/NETARHAT.jpg"
+      },
+      {
+        "name": "Ladhna Dam",
+        "category": "Dam",
+        "coords": [
+          23.96,
+          86.8
+        ],
+        "image": "/images/hero-bg.png"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Hetampur Rajbari",
+        "category": "Heritage",
+        "coords": [
+          23.96,
+          86.8
+        ],
+        "image": "/images/MALUTI.jpeg"
+      },
+      {
+        "name": "Dukhiya Mahadev Temple",
+        "category": "Temple",
+        "coords": [
+          23.96,
+          86.83
+        ],
+        "image": "/images/THEKUA.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Lohardaga",
+    "slug": "lohardaga",
+    "division": "South Chotanagpur",
+    "geoName": "Lohardaga",
+    "personas": [
+      "waterfall",
+      "forest"
+    ],
+    "images": [
+      "/images/HUNDRU.webp",
+      "/images/KARMA.jpeg",
+      "/images/eco-trail.png"
+    ],
+    "description": "Lohardaga is covered in dense vegetation, bauxite-rich plateaus, and forested streams. It features hidden waterfalls alongside historic local temples.",
+    "eco_spots": [
+      {
+        "name": "Lawapani Falls",
+        "category": "Waterfall",
+        "coords": [
+          23.43,
+          84.68
+        ],
+        "image": "/images/HUNDRU.webp"
+      },
+      {
+        "name": "Kekrang Waterfalls",
+        "category": "Waterfall",
+        "coords": [
+          23.43,
+          84.68
+        ],
+        "image": "/images/moti waterfall.webp"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Khakparta Temple",
+        "category": "Temple",
+        "coords": [
+          23.43,
+          84.68
+        ],
+        "image": "/images/KARMA.jpeg"
+      },
+      {
+        "name": "Akhileshwar Dham",
+        "category": "Temple",
+        "coords": [
+          23.44,
+          84.68
+        ],
+        "image": "/images/eco-trail.png"
+      }
+    ]
+  },
+  {
+    "district": "Simdega",
+    "slug": "simdega",
+    "division": "South Chotanagpur",
+    "geoName": "Simdega",
+    "personas": [
+      "forest",
+      "spiritual"
+    ],
+    "images": [
+      "/images/eco-trail.png",
+      "/images/SARHUL.jpeg",
+      "/images/moti waterfall.webp"
+    ],
+    "description": "A tranquil southern district filled with natural dams, rivers, and dense forest pockets. It holds sacred cave sites tied to epic Indian mythology.",
+    "eco_spots": [
+      {
+        "name": "Kelaghagh Dam",
+        "category": "Dam",
+        "coords": [
+          22.61,
+          84.5
+        ],
+        "image": "/images/patratu.jpg"
+      },
+      {
+        "name": "Danburi Waterfalls",
+        "category": "Waterfall",
+        "coords": [
+          22.61,
+          84.5
+        ],
+        "image": "/images/moti waterfall.webp"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Ramrekha Dham",
+        "category": "Temple",
+        "coords": [
+          22.55,
+          84.5
+        ],
+        "image": "/images/SARHUL.jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Palamu",
+    "slug": "palamu",
+    "division": "Palamu",
+    "geoName": "Palamu",
+    "personas": [
+      "forest",
+      "spiritual"
+    ],
+    "images": [
+      "/images/eco-trail.png",
+      "/images/NETARHAT.jpg",
+      "/images/tribal-guide.png"
+    ],
+    "description": "Palamu lies within a rich ecological zone featuring riverbanks and sanctuary borders. It is rich in regional history with old forts overlooking scenic river landscapes.",
+    "eco_spots": [
+      {
+        "name": "Betla-Palamu Sanctuary Zones",
+        "category": "Sanctuary",
+        "coords": [
+          23.88,
+          84.19
+        ],
+        "image": "/images/eco-trail.png"
+      },
+      {
+        "name": "North Koel River Banks",
+        "category": "River",
+        "coords": [
+          24.04,
+          84.07
+        ],
+        "image": "/images/NETARHAT.jpg"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Shahpur Fort",
+        "category": "Fort",
+        "coords": [
+          24.03,
+          84.07
+        ],
+        "image": "/images/tribal-guide.png"
+      },
+      {
+        "name": "Daltonganj Heritage Sites",
+        "category": "Heritage",
+        "coords": [
+          24.04,
+          84.07
+        ],
+        "image": "/images/STATE MUSEM (2).jpeg"
+      }
+    ]
+  },
+  {
+    "district": "Koderma",
+    "slug": "koderma",
+    "division": "North Chotanagpur",
+    "geoName": "Koderma",
+    "personas": [
+      "forest",
+      "spiritual"
+    ],
+    "images": [
+      "/images/eco-trail.png",
+      "/images/PARASNATH HILL 2.jpg",
+      "/images/hero-bg.png"
+    ],
+    "description": "Known for its mica mines and rich wildlife sanctuaries, Koderma features vast forests and lakes. It is anchored by the Tilaiya Dam and scenic sacred hilltops.",
+    "eco_spots": [
+      {
+        "name": "Koderma Wildlife Sanctuary",
+        "category": "Sanctuary",
+        "coords": [
+          24.47,
+          85.59
+        ],
+        "image": "/images/eco-trail.png"
+      },
+      {
+        "name": "Tilaiya Dam",
+        "category": "Dam",
+        "coords": [
+          24.32,
+          85.52
+        ],
+        "image": "/images/patratu.jpg"
+      }
+    ],
+    "cultural_spots": [
+      {
+        "name": "Dhwajadhari Pahar",
+        "category": "Hills",
+        "coords": [
+          24.47,
+          85.59
+        ],
+        "image": "/images/PARASNATH HILL 2.jpg"
+      }
+    ]
+  }
+]
